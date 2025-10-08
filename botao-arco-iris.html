@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Botão Arco-Íris</title>
+  <style>
+    :root { color-scheme: light dark; }
+    body {
+      min-height: 100svh;
+      margin: 0;
+      display: grid;
+      place-items: center;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell,
+        "Noto Sans", "Helvetica Neue", Arial, "Apple Color Emoji", "Segoe UI Emoji";
+      background: #f6f7f9;
+    }
+    main { text-align: center; }
+    .btn {
+      appearance: none;
+      border: none;
+      border-radius: 12px;
+      padding: clamp(14px, 3.5vw, 22px) clamp(22px, 5vw, 44px);
+      font-size: clamp(16px, 2.2vw, 22px);
+      font-weight: 600;
+      background: #ffffff; /* inicial: branco */
+      color: #111111;
+      box-shadow: 0 8px 24px rgba(0,0,0,.08), 0 2px 8px rgba(0,0,0,.06);
+      cursor: pointer;
+      transition: transform .1s ease, box-shadow .2s ease,
+                  background-color .25s ease, color .25s ease;
+    }
+    .btn:active {
+      transform: translateY(1px);
+      box-shadow: 0 6px 18px rgba(0,0,0,.08), 0 1px 6px rgba(0,0,0,.06);
+    }
+    .label {
+      margin-top: 16px;
+      color: #333333;
+      font-weight: 500;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <button id="rainbowBtn" class="btn" aria-live="polite" aria-label="Botão que muda de cor">
+      Clique para mudar de cor
+    </button>
+    <p id="colorLabel" class="label" aria-hidden="true">Atual: Branco</p>
+  </main>
+
+  <script>
+    const colors = [
+      { name: 'Vermelho', hex: '#FF0000' },
+      { name: 'Laranja',  hex: '#FF7F00' },
+      { name: 'Amarelo',  hex: '#FFFF00' },
+      { name: 'Verde',    hex: '#00FF00' },
+      { name: 'Azul',     hex: '#0000FF' },
+      { name: 'Anil',     hex: '#4B0082' },
+      { name: 'Violeta',  hex: '#8B00FF' }
+    ];
+
+    const btn = document.getElementById('rainbowBtn');
+    const label = document.getElementById('colorLabel');
+    let index = -1; // começa em branco; primeiro clique vai para Vermelho
+
+    btn.addEventListener('click', () => {
+      index = (index + 1) % colors.length; // garante cor diferente a cada clique
+      const { name, hex } = colors[index];
+
+      btn.style.backgroundColor = hex;
+      const darkText = shouldUseDarkText(hex);
+      btn.style.color = darkText ? '#111111' : '#FFFFFF';
+      btn.textContent = name;
+      label.textContent = `Atual: ${name}`;
+    });
+
+    function shouldUseDarkText(hex) {
+      const { r, g, b } = hexToRgb(hex);
+      // Luminância relativa (WCAG)
+      const RsRGB = r / 255;
+      const GsRGB = g / 255;
+      const BsRGB = b / 255;
+
+      const R = RsRGB <= 0.03928 ? RsRGB / 12.92 : Math.pow((RsRGB + 0.055) / 1.055, 2.4);
+      const G = GsRGB <= 0.03928 ? GsRGB / 12.92 : Math.pow((GsRGB + 0.055) / 1.055, 2.4);
+      const B = BsRGB <= 0.03928 ? BsRGB / 12.92 : Math.pow((BsRGB + 0.055) / 1.055, 2.4);
+
+      const luminance = 0.2126 * R + 0.7152 * G + 0.0722 * B;
+      return luminance > 0.55; // texto escuro em fundos muito claros (ex: amarelo)
+    }
+
+    function hexToRgb(hex) {
+      const normalized = hex.replace('#', '');
+      const bigint = parseInt(normalized, 16);
+      return {
+        r: (bigint >> 16) & 255,
+        g: (bigint >> 8) & 255,
+        b: bigint & 255,
+      };
+    }
+  </script>
+</body>
+</html>
