@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Botão Arco-Íris</title>
+    <style>
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        .container {
+            text-align: center;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 50px;
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.37);
+        }
+
+        h1 {
+            color: white;
+            margin-bottom: 30px;
+            font-size: 2.5em;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        #rainbowButton {
+            background-color: white;
+            color: #333;
+            font-size: 1.5em;
+            padding: 20px 50px;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        #rainbowButton:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        #rainbowButton:active {
+            transform: translateY(-1px);
+        }
+
+        .color-name {
+            color: white;
+            margin-top: 20px;
+            font-size: 1.2em;
+            min-height: 30px;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.3);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🌈 Botão Arco-Íris 🌈</h1>
+        <button id="rainbowButton">Clique Aqui!</button>
+        <div class="color-name" id="colorName">Branco</div>
+    </div>
+
+    <script>
+        const rainbowColors = [
+            { name: 'Branco', color: 'white', textColor: '#333' },
+            { name: 'Vermelho', color: '#FF0000', textColor: 'white' },
+            { name: 'Laranja', color: '#FF7F00', textColor: 'white' },
+            { name: 'Amarelo', color: '#FFFF00', textColor: '#333' },
+            { name: 'Verde', color: '#00FF00', textColor: '#333' },
+            { name: 'Azul', color: '#0000FF', textColor: 'white' },
+            { name: 'Índigo', color: '#4B0082', textColor: 'white' },
+            { name: 'Violeta', color: '#9400D3', textColor: 'white' }
+        ];
+
+        let currentColorIndex = 0;
+        const button = document.getElementById('rainbowButton');
+        const colorNameDisplay = document.getElementById('colorName');
+
+        button.addEventListener('click', function() {
+            currentColorIndex = (currentColorIndex + 1) % rainbowColors.length;
+            const currentColor = rainbowColors[currentColorIndex];
+            
+            button.style.backgroundColor = currentColor.color;
+            button.style.color = currentColor.textColor;
+            colorNameDisplay.textContent = currentColor.name;
+        });
+    </script>
+</body>
+</html>
